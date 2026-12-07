@@ -74,13 +74,13 @@ repos:
       - id: taplo-lint
         args: ["--no-schema"]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "v2.31.2"
+    rev: "v2.31.3"
     hooks:
       - id: pyproject-fmt
         files: ^pyproject\.toml$
   # ** validate (schema-store)
   - repo: https://github.com/henryiii/validate-pyproject-schema-store
-    rev: "2026.11.26"
+    rev: "2026.11.27"
     hooks:
       - id: validate-pyproject
         name: validate-pyproject-schema-store
@@ -192,7 +192,7 @@ repos:
 
   # * Actions
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: "0.39.0"
+    rev: "0.40.0"
     hooks:
       - id: check-github-workflows
         alias: actions
