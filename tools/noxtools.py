@@ -197,7 +197,7 @@ def check_for_change_manager(
     yield changed  # ruff:ignore[fallible-context-manager]
 
     if force_write or changed:
-        logger.info(f"Writing {hash_path}")
+        logger.info("Writing %s", hash_path)
 
         # make sure the parent directory exists:
         hash_path.parent.mkdir(parents=True, exist_ok=True)
