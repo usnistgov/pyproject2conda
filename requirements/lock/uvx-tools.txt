@@ -110,9 +110,13 @@ pyright==1.1.414 \
     --hash=sha256:2a6b4b3298c9eec174c5ed83bd338de6eee82df2992f3e1930e6199d381be36f \
     --hash=sha256:523c0a97c60da6333234955c277730c9cf4f5bd6d5399e7b7d2b0fc5d3599524
     # via -r requirements/uvx-tools.txt
-rooster==0.1.1 \
+rooster==0.1.1 ; python_full_version < '3.14' \
     --hash=sha256:c9823122f0c2b035985e70384323cdd353477af988e0f065bc302646a49da482 \
     --hash=sha256:d052503f84e6847842d946f64a4e217032a8f3177edf954da8a886896c574f84
+    # via -r requirements/uvx-tools.txt
+rooster==0.2.0 ; python_full_version >= '3.14' \
+    --hash=sha256:7eb5b85074ce8f9faf990d00fa4541f4d97d29095cca3eb4d4d70384f5315454 \
+    --hash=sha256:b9e951d50884067b3efd6558ba0090f3ae7152eada3a2ccb89f1c21a3a6777a0
     # via -r requirements/uvx-tools.txt
 rust-just==1.59.0 \
     --hash=sha256:0859a87e37e249594ecb56ce740dd7e97d2c2d2ecea45ca0714555b7367512c2 \
