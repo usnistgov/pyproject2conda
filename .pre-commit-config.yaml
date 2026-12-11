@@ -100,7 +100,7 @@ repos:
 
   # * Prettier
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: "v3.10.1"
+    rev: "v3.10.2"
     hooks:
       - id: prettier
         alias: markdownlint
@@ -161,7 +161,7 @@ repos:
           - "--custom-command=prek run pyproject2conda-project --all-files"
   # ** uv
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: "0.13.12"
+    rev: "0.13.13"
     hooks:
       - id: uv-lock
         alias: requirements
