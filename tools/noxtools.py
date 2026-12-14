@@ -286,8 +286,8 @@ def write_hashes(hash_path: str | Path, hashes: dict[str, Any]) -> None:
 def _get_file_hash(path: str | Path, buff_size: int = 65536) -> str:
     import hashlib
 
-    md5 = hashlib.md5()  # ruff:ignore[hashlib-insecure-hash-function]
+    digest = hashlib.sha256()
     with Path(path).open("rb") as f:
         while data := f.read(buff_size):  # pylint: disable=while-used
-            md5.update(data)
-    return md5.hexdigest()
+            digest.update(data)
+    return digest.hexdigest()
