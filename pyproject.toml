@@ -156,26 +156,26 @@ select = [
     "ALL",
 ]
 ignore = [
-    "any-type",                             # - Any ok sometimes
-    "COM",                                  # - flake8-commas, formatter should take care of this?
-    "CPY",                                  # - Don't require copyright
-    "docstring-missing-exception",          # - Missing raises from documentation
-    "docstring-missing-returns",            # - Missing return from documentation
-    "FBT",                                  # - bools are ok
-    "import-outside-top-level",             # - import should be at top level (leads to issues with imports in func?)
-    "incorrect-blank-line-before-class",    # - 1 blank line required before class docstring
-    "lambda-assignment",                    # - do not assign a lambda expression, use a def
-    "line-too-long",                        # - line too long - let formatter fix this
-    "missing-blank-line-after-summary",     # - blank line after summary
-    "missing-trailing-period",              # - First line should end with a period
-    "multi-line-summary-first-line",        # - Multi-line docstring summary should start at the first line
-    "non-imperative-mood",                  # - First line of docstring should be in imperative mood: "{first_line}"
-    "relative-imports",                     # - Allow relative imports
-    "start-process-with-partial-path",      # - start-process-with-partial-path
-    "subprocess-without-shell-equals-true", # - subprocess-without-shell-equals-true
-    "suspicious-subprocess-import",         # - Want to use subprocess sometimes
-    "undocumented-magic-method",            # - Missing magic method docstring
-    "undocumented-public-init",             # - Missing docstring in __init__
+    "any-type",                                     # - Any ok sometimes
+    "COM",                                          # - flake8-commas, formatter should take care of this?
+    "CPY",                                          # - Don't require copyright
+    "docstring-summary-without-period",             # - First line should end with a period
+    "FBT",                                          # - bools are ok
+    "import-outside-top-level",                     # - import should be at top level (leads to issues with imports in func?)
+    "incorrect-blank-line-after-docstring-summary", # - blank line after summary
+    "incorrect-blank-line-before-class-docstring",  # - 1 blank line required before class docstring
+    "lambda-assignment",                            # - do not assign a lambda expression, use a def
+    "line-too-long",                                # - line too long - let formatter fix this
+    "missing-docstring-returns-section",            # - Missing return from documentation
+    "multiline-docstring-summary-on-separate-line", # - Multi-line docstring summary should start at the first line
+    "non-imperative-docstring-summary",             # - First line of docstring should be in imperative mood: "{first_line}"
+    "relative-imports",                             # - Allow relative imports
+    "start-process-with-partial-path",              # - start-process-with-partial-path
+    "subprocess-without-shell-equals-true",         # - subprocess-without-shell-equals-true
+    "suspicious-subprocess-import",                 # - Want to use subprocess sometimes
+    "undocumented-magic-method",                    # - Missing magic method docstring
+    "undocumented-public-init",                     # - Missing docstring in __init__
+    "undocumented-raised-exception",                # - Missing raises from documentation
 ]
 # fixable = [ "ALL" ]
 unfixable = [
