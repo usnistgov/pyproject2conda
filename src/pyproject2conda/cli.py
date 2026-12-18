@@ -3,7 +3,7 @@
 Console script for pyproject2conda (:mod:`~pyproject2conda.cli`)
 ================================================================
 """
-# ruff:file-ignore[print,too-many-positional-arguments,too-many-arguments]
+# ruff:file-ignore[print,too-many-positional-parameters,too-many-parameters]
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ class _AliasedGroup(TyperGroup):
         return None  # pragma: no cover
 
     @override
-    def list_commands(self, ctx: Any) -> list[str]:  # ruff:ignore[unused-method-argument]
+    def list_commands(self, ctx: Any) -> list[str]:  # ruff:ignore[unused-method-parameter]
         return list(self.commands)
 
 
@@ -103,11 +103,11 @@ app: typer.Typer = typer.Typer(cls=_AliasedGroup, no_args_is_help=True)
 
 @app.callback()
 def main(
-    version: Annotated[  # ruff:ignore[unused-function-argument]
+    version: Annotated[  # ruff:ignore[unused-function-parameter]
         bool,
         typer.Option("--version", "-v", callback=_callback_version, is_eager=True),
     ] = False,
-    columns: Annotated[  # ruff:ignore[unused-function-argument]
+    columns: Annotated[  # ruff:ignore[unused-function-parameter]
         int | None,
         typer.Option(
             "--columns",
@@ -485,7 +485,7 @@ def _log_creating(
 @app.command("list")
 def create_list(
     pyproject_filename: PYPROJECT_CLI,
-    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-argument]
+    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-parameter]
 ) -> None:
     """List available extras."""
     logger.info("pyproject_filename: %s", pyproject_filename)
@@ -596,7 +596,7 @@ def requirements(
     header: HEADER_CLI = None,
     custom_command: CUSTOM_COMMAND_CLI = None,
     overwrite: OVERWRITE_CLI = Overwrite.force,
-    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-argument]
+    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-parameter]
     pip_deps: PIP_DEPS_CLI = None,
     allow_empty: Annotated[bool, ALLOW_EMPTY_OPTION] = False,
 ) -> None:
@@ -729,7 +729,7 @@ def conda_requirements(
     # paths,
     conda_deps: CONDA_DEPS_CLI = None,
     pip_deps: PIP_DEPS_CLI = None,
-    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-argument]
+    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-parameter]
 ) -> None:
     """
     Create requirement files for conda and pip.
@@ -798,7 +798,7 @@ def to_json(
     skip_package: SKIP_PACKAGE_CLI = False,
     conda_deps: CONDA_DEPS_CLI = None,
     pip_deps: PIP_DEPS_CLI = None,
-    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-argument]
+    verbose: VERBOSE_CLI = None,  # ruff:ignore[unused-function-parameter]
     overwrite: OVERWRITE_CLI = Overwrite.force,
 ) -> None:
     """

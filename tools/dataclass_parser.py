@@ -1,6 +1,6 @@
 # pylint: disable=redefined-builtin
 # pyright: reportUnreachable=false
-# ruff:file-ignore[builtin-argument-shadowing]
+# ruff:file-ignore[builtin-parameter-shadowing]
 """
 Light weight argparser from a dataclass.
 
@@ -63,7 +63,7 @@ _NoneType = type(None)
 
 UNDEFINED = cast(
     "Any",
-    type("Undefined", (), {"__repr__": lambda self: "UNDEFINED"})(),  # pyright: ignore[reportUnknownLambdaType]  # ruff:ignore[unused-lambda-argument]
+    type("Undefined", (), {"__repr__": lambda self: "UNDEFINED"})(),  # pyright: ignore[reportUnknownLambdaType]  # ruff:ignore[unused-lambda-parameter]
 )
 
 
@@ -184,7 +184,7 @@ def add_option(
     nargs: str | int | None = UNDEFINED,
     required: bool = UNDEFINED,
     type: Callable[[Any], Any] = UNDEFINED,
-    **field_kws: Any,  # ruff:ignore[unused-function-argument]
+    **field_kws: Any,  # ruff:ignore[unused-function-parameter]
 ) -> Any:
     """Add option."""
     return field(  # pylint: disable=invalid-field-call

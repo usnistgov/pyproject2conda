@@ -14,7 +14,7 @@
 
 """Config file for nox."""
 # pyright: reportUnusedCallResult=false
-# ruff:file-ignore[complex-structure,function-call-in-dataclass-default-argument]
+# ruff:file-ignore[complex-structure,function-call-in-dataclass-field-default]
 
 # * Imports ----------------------------------------------------------------------------
 from __future__ import annotations
