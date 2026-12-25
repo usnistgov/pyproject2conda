@@ -111,7 +111,7 @@ repos:
 
   # * Markdown
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: "v0.24.2"
+    rev: "v0.25.0"
     hooks:
       - id: markdownlint-cli2
         alias: markdownlint
@@ -125,7 +125,7 @@ repos:
 
   # * Linting
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.7"
+    rev: "v0.17.8"
     hooks:
       - id: ruff-check
         alias: ruff
@@ -161,7 +161,7 @@ repos:
           - "--custom-command=prek run pyproject2conda-project --all-files"
   # ** uv
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: "0.13.16"
+    rev: "0.14.0"
     hooks:
       - id: uv-lock
         alias: requirements
