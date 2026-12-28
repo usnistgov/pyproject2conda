@@ -80,7 +80,7 @@ repos:
         files: ^pyproject\.toml$
   # ** validate (schema-store)
   - repo: https://github.com/henryiii/validate-pyproject-schema-store
-    rev: "2026.12.15"
+    rev: "2026.12.19"
     hooks:
       - id: validate-pyproject
         name: validate-pyproject-schema-store
@@ -111,7 +111,7 @@ repos:
 
   # * Markdown
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: "v0.24.2"
+    rev: "v0.25.0"
     hooks:
       - id: markdownlint-cli2
         alias: markdownlint
@@ -119,13 +119,13 @@ repos:
 
   # Just
   - repo: https://github.com/wpk-nist-gov/just-pre-commit
-    rev: "v1.59.0"
+    rev: "v1.60.0"
     hooks:
       - id: justfile-format
 
   # * Linting
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.7"
+    rev: "v0.17.8"
     hooks:
       - id: ruff-check
         alias: ruff
@@ -161,7 +161,7 @@ repos:
           - "--custom-command=prek run pyproject2conda-project --all-files"
   # ** uv
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: "0.13.16"
+    rev: "0.14.0"
     hooks:
       - id: uv-lock
         alias: requirements
@@ -173,7 +173,7 @@ repos:
 
   # * Commit message
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: "v4.20.1"
+    rev: "v4.20.6"
     hooks:
       - id: commitizen
         stages: [commit-msg]
