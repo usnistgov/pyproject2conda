@@ -477,12 +477,7 @@ groups = [
 skip-package = true
 style = "requirements"
 
-<<<<<<< before updating
-[tool.uv-locker]
-=======
 [tool.locker]
-pip-compile-config-file = "requirements/uv.toml"
->>>>>>> after updating
 scripts = [
     "noxfile.py",
     "tools/check_dist_version.py",
