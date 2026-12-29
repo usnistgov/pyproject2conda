@@ -1,7 +1,7 @@
 """
-Automate creation of locked requirements.txt and scripts.py
+Automate creation of locked requirements.txt, scripts.py, uv.lock, and actions.lock
 
-This uses a [tool.uv-locker] section of `pyproject.toml`
+This uses a [tool.locker] section of `pyproject.toml`
 """
 # /// script
 # requires-python = ">=3.11"
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import shlex
+import shutil
 import subprocess
 import tomllib  # deptry: ignore[DEP001]
 from argparse import ArgumentParser
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
 
 FORMAT = "[%(name)s - %(levelname)s] %(message)s"
 logging.basicConfig(level=logging.INFO, format=FORMAT)
-logger = logging.getLogger("uv-locker")
+logger = logging.getLogger("locker")
 
 
 @lru_cache
@@ -156,13 +157,14 @@ class _Config:
 
     @classmethod
     def from_pyproject_path(cls, path: Path) -> _Config:
-        data = (
-            tomllib
-            .loads(path.read_text(encoding="utf-8"))
-            .get("tool", {})
-            .get("uv-locker", {})
-        )
-        return cls.from_data(data)
+
+        data_tool = tomllib.loads(path.read_text(encoding="utf-8")).get("tool", {})
+
+        if "uv-locker" in data_tool:
+            msg = "Old style `tool.uv-locker` found.  Move to `tool.locker`"
+            raise ValueError(msg)
+
+        return cls.from_data(data_tool.get("locker", {}))
 
     def get_extra_options(self, upgrade: bool, options: Iterable[str]) -> list[str]:
         return [
@@ -202,6 +204,48 @@ def _maybe_lock_or_sync(
         *uv_options,
     ]
     _check_call(command)
+
+
+def _maybe_actions_lock(
+    actions_lock: bool,
+    upgrade: bool,
+    actions_lock_options: Sequence[str],
+) -> None:
+    if not actions_lock:
+        return
+
+    if not shutil.which("gh"):
+        msg = "GitHub CLI ('gh') not found. Skipping actions.lock generation."
+        raise RuntimeError(msg)
+
+    # Verify the extension is installed (or install it if missing)
+    ext_list = subprocess.run(
+        ["gh", "extension", "list"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if "actions-lock" not in ext_list.stdout:
+        logger.info("installing actions-lock")
+        _ = subprocess.run(
+            [
+                "gh",
+                "extension",
+                "install",
+                "github/gh-actions-lock",
+            ],
+            check=False,
+        )
+
+    # Generate .github/workflows/actions.lock for all rendered workflows
+    _check_call(
+        [
+            "gh",
+            "actions-lock",
+            *(["--relock"] if upgrade else []),
+            *actions_lock_options,
+        ],
+    )
 
 
 def _path_or_none(x: str | None) -> Path | None:
@@ -257,11 +301,26 @@ def main(args: Sequence[str] | None = None) -> int:
         """,
     )
     _ = parser.add_argument(
+        "--actions-lock",
+        action="store_true",
+        help="""
+        Run ``gh actions-lock``.  If pass `--upgrade`, will run with `--relock` option.
+        """,
+    )
+    _ = parser.add_argument(
+        "--actions-lock-options",
+        default="",
+        type=shlex.split,
+        help="""
+        extra options to ``gh actions-lock``.
+        """,
+    )
+    _ = parser.add_argument(
         "paths",
         type=Path,
         nargs="*",
         help="""
-        Which paths to consider.  Only paths found in ``pyproject.toml:tool.uv-locker.scripts/requirements`` will be processed.
+        Which paths to consider.  Only paths found in ``pyproject.toml:tool.locker.scripts/requirements`` will be processed.
         """,
     )
 
@@ -274,6 +333,12 @@ def main(args: Sequence[str] | None = None) -> int:
         sync_or_lock=opts.sync_or_lock,
         upgrade=opts.upgrade,
         uv_options=uv_options,
+    )
+
+    _maybe_actions_lock(
+        actions_lock=opts.actions_lock,
+        upgrade=opts.upgrade,
+        actions_lock_options=opts.actions_lock_options,
     )
 
     config = _Config.from_pyproject_path(Path("pyproject.toml"))
