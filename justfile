@@ -91,7 +91,7 @@ lint-upgrade: (pre-commit "autoupdate") lint-sync-deps
 # sync dependencies (used primarily with lint-upgrade)
 [group("lint")]
 lint-sync-deps:
-    [[ -f requirements/pre-commit-additional-dependencies.txt ]] && uv run tools/uv_locker.py --upgrade requirements/pre-commit-additional-dependencies.txt || true
+    [[ -f requirements/pre-commit-additional-dependencies.txt ]] && uv run tools/locker.py --upgrade requirements/pre-commit-additional-dependencies.txt || true
     just lint -v sync-pre-commit-deps || true
     just lint -v sync-uv-build-deps || true
 
@@ -143,7 +143,7 @@ version: version-scm version-import
 
 _requirements *options:
     just lint pyproject2conda-project --verbose || true
-    uv run tools/uv_locker.py --all-files {{ options }}
+    uv run tools/locker.py --all-files {{ options }}
 
 # Rebuild requirements, lock requirements, and run uv sync.  Pass --upgrade/-U to upgrade
 [group("requirements")]
@@ -163,12 +163,19 @@ pyproject-upgrade-min-versions:
     uvx --from "uv-upx>=0.4.3" uv-upx upgrade run --no-sync
 
 # Sync min versions in pyproject.toml with using tools/sync_uvx_tool_min_version.py
+[group("requirements")]
 sync-pyproject-min-versions: && lock
     # sync with pyprojects
     just lint sync-pyproject-min-versions -v || true
 
 # Update/Upgrade all dependencies
-update-deps: (lock "--upgrade") sync-pyproject-min-versions lint-upgrade
+[group("requirements")]
+update-deps: (lock "--actions-lock" "--upgrade") sync-pyproject-min-versions lint-upgrade
+
+# Actions lock
+[group("requirements")]
+actions-lock *options:
+    uv run tools/locker.py --actions-lock {{ options }}
 
 # * Typecheck --------------------------------------------------------------------------
 

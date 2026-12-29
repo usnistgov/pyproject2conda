@@ -167,7 +167,7 @@ repos:
         alias: requirements
       - id: pip-compile
         alias: requirements
-        entry: uv run tools/uv_locker.py
+        entry: uv run tools/locker.py
         pass_filenames: true
         files: ^requirements/[^/]*\.txt$|^tools/.*\.py$
 
