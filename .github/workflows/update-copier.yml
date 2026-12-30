@@ -105,6 +105,8 @@ jobs:
       - name: Sync requirements
         if: steps.check.outputs.changed == 'true'
         run: $UVX_COMMAND --from rust-just just lock --actions-lock || true
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Create pull request
         if: steps.check.outputs.changed == 'true'

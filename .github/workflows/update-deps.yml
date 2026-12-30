@@ -39,6 +39,8 @@ jobs:
 
       - name: Update dependencies
         run: $UVX_COMMAND --from rust-just just update-deps
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Git config
         run: |
