@@ -7,10 +7,10 @@
 # You should not manually edit this file.
 # Instead edit the corresponding pyproject.toml file.
 #
-basedpyright>=1.40.2
+basedpyright>=1.40.3
 conda-lock>=4.1.0
 copier-template-extensions>=0.3.4
-copier>=9.19.1
+copier>=9.19.2
 grayskull>=3.2.0
 mypy[faster-cache]>=2.5.0
 nox>=2026.10.20
