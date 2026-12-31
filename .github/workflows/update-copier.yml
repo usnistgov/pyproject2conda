@@ -112,7 +112,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         id: cpr
         # zizmor: ignore[superfluous-actions]
-        uses: peter-evans/create-pull-request@v8.1.4
+        uses: peter-evans/create-pull-request@v8.1.5
         with:
           token: ${{ secrets.PAT }}
           add-paths: ${{ matrix.add-paths }}
